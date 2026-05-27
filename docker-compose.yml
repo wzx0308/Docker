@@ -1,0 +1,30 @@
+services:
+  nginx:
+    build: ./react
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: always
+
+  api:
+    build: ./api4
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    env_file:
+      - ./api4/.env
+    restart: always
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+volumes:
+  mysql_data:
